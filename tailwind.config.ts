@@ -1,4 +1,3 @@
-import { Tilt_Warp } from "next/font/google";
 import type { Config } from "tailwindcss";
 
 export default {

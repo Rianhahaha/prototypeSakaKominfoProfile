@@ -1,30 +1,75 @@
 import Image from "next/image";
 import KridaCard from "./component/kridaCard";
 
+const KRIDA_ITEMS = [
+  {
+    title: "Multimedia",
+    img: "/home/mulmed.svg",
+    description:
+      "Berfokus pada pembuatan konten digital, desain grafis, fotografi, dan videografi.",
+  },
+  {
+    title: "Telematika",
+    img: "/home/tele.svg",
+    description:
+      "Mendalami jaringan komputer, perangkat lunak, dan sistem informasi.",
+  },
+  {
+    title: "Kehumasan",
+    img: "/home/broadcast.svg",
+    description:
+      "Berperan dalam publikasi, penulisan berita, dan pengelolaan media sosial.",
+  },
+];
+
 export default function Krida() {
   return (
-    <>
-      <section className="h-[720px]  flex items-center justify-center gap-2 relative overflow-hidden text-center container mx-auto">
-
-        <div className="absolute h-full flex flex-col w-full p-[100px] z-[5]">
-          <div className="w-full">
-            <h1 className="font-Warp text-[56px] mb-3 text-main">Krida</h1>
-          </div>
-          <div className="w-full flex gap-[30px] justify-center">
-            <KridaCard img="/home/mulmed.svg" title="Multimedia"/>
-            <KridaCard img="/home/broadcast.svg" title="Broadcasting"/>
-            <KridaCard img="/home/tele.svg" title="Telematika"/>
-
-          </div>
-        </div>
+    <section
+      id="krida"
+      className="relative overflow-hidden bg-gradient-to-b from-[#020A18] to-black py-20 sm:py-24 lg:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center"
+      >
         <Image
-          alt=""
-          width={500}
-          height={500}
           src="/bg.png"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60rem]"
+          alt=""
+          width={1200}
+          height={798}
+          className="w-[70rem] max-w-none opacity-[0.12]"
         />
-      </section>
-    </>
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-Warp text-[2.25rem] leading-tight text-main sm:text-5xl lg:text-[3.25rem]">
+            Krida
+          </h2>
+          <p className="mt-4 font-Neon text-base leading-relaxed text-white/75 sm:text-lg">
+            Dalam pelaksanaannya, anggota Saka Kominfo Sleman berada di bawah
+            naungan Kwartir Cabang Gerakan Pramuka Sleman, dengan tiga krida
+            utama sebagai bidang pengembangan keahlian, yaitu:
+          </p>
+        </div>
+
+        <div className="mt-12 flex flex-wrap justify-center gap-6 lg:mt-16 lg:gap-7">
+          {KRIDA_ITEMS.map((item, index) => (
+            <div
+              key={item.title}
+              className={`w-full max-w-[400px] md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.167rem)] ${
+                index === 1 ? "lg:mt-10" : ""
+              }`}
+            >
+              <KridaCard
+                title={item.title}
+                img={item.img}
+                description={item.description}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
