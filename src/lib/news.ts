@@ -1,5 +1,40 @@
 export const NEWS_SITE_URL = "https://berita.sakakominfosleman.or.id/";
 
+export const FALLBACK_NEWS: NewsItem[] = [
+  {
+    id: -1,
+    title: "Etape 1 Barata Xli Sleman Jadi Ujian Awal Menuju Giat Prestasi",
+    excerpt:
+      "Pelaksanaan Etape 1 BARATA XLI Sleman yang menjadi ujian awal fisik, mental, sekaligus pemanasan serius peserta sebelum terjun ke giat prestasi.",
+    link: NEWS_SITE_URL,
+    image: "/home/doc/1.jpg",
+    publishedAt: "2026-12-28T00:00:00+07:00",
+    publishedLabel: "28 Desember 2026",
+  },
+  {
+    id: -2,
+    title:
+      "Menyusuri Jejak Cagar Budaya, 76 Sangga Pramuka Sleman Mulai Mengembara",
+    excerpt:
+      "Sebanyak 76 sangga dari 33 pangkalan mengikuti Pengembara Akhir Tahun (BARATA) XLI yang resmi dibuka di Lapangan Pemerintah Daerah Sleman.",
+    link: NEWS_SITE_URL,
+    image: "/home/doc/2.jpg",
+    publishedAt: "2026-12-28T00:00:00+07:00",
+    publishedLabel: "28 Desember 2026",
+  },
+  {
+    id: -3,
+    title:
+      "Mempererat Silaturahmi dan Mengenang Jasa Tokoh, Kwarcab Sleman Jaga Semangat Pramuka",
+    excerpt:
+      "Dalam rangka memperingati Hari Pramuka ke-65, Gerakan Pramuka Kwartir Cabang (Kwarcab) Sleman menggelar kegiatan silaturahmi dan ziarah tokoh.",
+    link: NEWS_SITE_URL,
+    image: "/home/doc/3.jpg",
+    publishedAt: "2026-08-09T00:00:00+07:00",
+    publishedLabel: "9 Agustus 2026",
+  },
+];
+
 const NEWS_HOST = "berita.sakakominfosleman.or.id";
 
 const NEWS_API_URL =
