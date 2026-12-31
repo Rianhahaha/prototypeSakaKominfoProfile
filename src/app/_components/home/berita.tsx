@@ -62,7 +62,7 @@ export default function Berita() {
               className="mt-3 font-Warp text-[2.25rem] leading-[1.1] text-white sm:text-5xl lg:text-[3.25rem]"
             >
               Kabar Terbaru{" "}
-              <span className="text-main">Saka Kominfo Sleman</span>
+              <span className="text-main sm:block">Saka Kominfo Sleman</span>
             </h2>
             <p className="mt-4 font-Neon text-base leading-relaxed text-white/75 sm:text-lg">
               Melalui berbagai kegiatan pelatihan, pengabdian masyarakat, dan
@@ -76,7 +76,7 @@ export default function Berita() {
             href={NEWS_SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover-transition inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-2.5 font-Warp text-xs uppercase tracking-[0.12em] text-white opacity-80 hover:border-main hover:text-main hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:text-sm"
+            className="hover-transition inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-main/40 bg-main/[0.08] px-5 py-2.5 font-Warp text-xs uppercase tracking-[0.12em] text-main hover:border-main hover:bg-main hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:text-sm"
           >
             Lihat semua berita
             <ExternalLinkIcon className="h-4 w-4" />
@@ -239,10 +239,10 @@ function NewsCard({ item }: { item: NewsItem }) {
             />
           </div>
         )}
-        {/* <span
+        <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050D1A] to-transparent"
-        /> */}
+          className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050D1A] via-[#050D1A]/30 to-transparent"
+        />
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -258,7 +258,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         <p className="mt-3 line-clamp-3 font-Neon text-sm leading-relaxed text-white/65">
           {item.excerpt}
         </p>
-        <span className="hover-transition mt-5 inline-flex items-center gap-1.5 font-Warp text-[0.7rem] uppercase tracking-[0.16em] text-main group-hover:text-white">
+        <span className="hover-transition mt-auto inline-flex items-center gap-1.5 pt-5 font-Warp text-[0.7rem] uppercase tracking-[0.16em] text-main group-hover:text-white">
           Baca selengkapnya
           <ExternalLinkIcon className="h-3.5 w-3.5" />
         </span>

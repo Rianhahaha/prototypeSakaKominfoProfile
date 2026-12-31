@@ -17,12 +17,86 @@ const SITE_IMAGE = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  description: SITE_DESCRIPTION,
-  sameAs: ["https://berita.sakakominfosleman.or.id/"],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+        width: 346,
+        height: 329,
+      },
+      description: SITE_DESCRIPTION,
+      email: "sakakominfosleman@gmail.com",
+      foundingDate: "2019",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Sleman",
+        addressRegion: "Daerah Istimewa Yogyakarta",
+        addressCountry: "ID",
+      },
+      sameAs: [
+        "https://berita.sakakominfosleman.or.id/",
+        "https://www.instagram.com/sakakominfosleman/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      inLanguage: "id-ID",
+      publisher: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#navigation`,
+      name: "Menu Utama Saka Kominfo Sleman",
+      itemListElement: [
+        {
+          "@type": "SiteNavigationElement",
+          position: 1,
+          name: "Home",
+          description: "Beranda resmi Saka Kominfo Sleman",
+          url: `${SITE_URL}/`,
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 2,
+          name: "Tentang Kami",
+          description: "Profil dan sejarah Saka Kominfo Sleman",
+          url: `${SITE_URL}/#tentang`,
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 3,
+          name: "Krida",
+          description: "Krida Multimedia, Telematika, dan Kehumasan",
+          url: `${SITE_URL}/#krida`,
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 4,
+          name: "Kabar Terbaru",
+          description: "Berita dan publikasi kegiatan Saka Kominfo Sleman",
+          url: `${SITE_URL}/#berita`,
+        },
+        {
+          "@type": "SiteNavigationElement",
+          position: 5,
+          name: "Portal Berita",
+          description: "Situs berita resmi Saka Kominfo Sleman",
+          url: "https://berita.sakakominfosleman.or.id/",
+        },
+      ],
+    },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -80,6 +154,20 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
+  ...(process.env.NEXT_PUBLIC_ADSENSE_CLIENT
+    ? {
+        other: {
+          "google-adsense-account": process.env.NEXT_PUBLIC_ADSENSE_CLIENT,
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {

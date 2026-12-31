@@ -30,7 +30,13 @@ export default function SmoothScrollLink({
 
     if (scrollToHash(href)) {
       event.preventDefault();
-      window.history.pushState(null, "", href);
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${window.location.search}`,
+        );
+      }
     }
   };
 
