@@ -123,6 +123,12 @@ export default function Footer() {
               </a>
             </div>
 
+            <p className="mt-3 font-Neon text-sm leading-relaxed text-white/70">
+              Gedung Dinas Komunikasi dan Informatika Kabupaten Sleman, Jl.
+              Parasamya, Beran, Tridadi, Kec. Sleman, Kabupaten Sleman, DI
+              Yogyakarta 55511.
+            </p>
+
             <div className="mt-4 overflow-hidden rounded-[24px] border border-white/10 bg-[#050D1A]/85 p-2 shadow-[0_20px_50px_-28px_rgba(20,196,255,0.3)]">
               <iframe
                 title="Peta Lokasi Sekretariat Saka Kominfo Sleman"
@@ -138,7 +144,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-center font-Neon text-sm text-white/45 sm:flex-row sm:text-left">
           <p>
-            &copy; Divisi Telematika Saka Kominfo Sleman 2022 -{" "}
+            &copy; Krida Telematika Saka Kominfo Sleman 2022 -{" "}
             {new Date().getFullYear()}
           </p>
           <p className="font-Warp text-[0.65rem] uppercase tracking-[0.16em] text-white/35">
