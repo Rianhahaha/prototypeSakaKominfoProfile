@@ -53,15 +53,18 @@ export default function Krida() {
           </p>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-6 lg:mt-16 lg:gap-7">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {KRIDA_ITEMS.map((item, index) => (
             <div
               key={item.title}
-              className={`w-full max-w-[400px] md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.167rem)] ${
-                index === 1 ? "lg:mt-10" : ""
+              className={`h-full ${
+                index === 2
+                  ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)] lg:col-span-1 lg:mx-0 lg:w-auto"
+                  : ""
               }`}
             >
               <KridaCard
+                number={`0${index + 1}`}
                 title={item.title}
                 img={item.img}
                 description={item.description}

@@ -1,35 +1,47 @@
 import Image from "next/image";
 
 interface KridaCardProps {
+  number: string;
   title: string;
   img: string;
   description: string;
 }
 
-export default function KridaCard({ title, img, description }: KridaCardProps) {
+export default function KridaCard({
+  number,
+  title,
+  img,
+  description,
+}: KridaCardProps) {
   return (
-    <article className="hover-transition group relative flex h-full min-h-[21rem] w-full flex-col overflow-hidden rounded-[32px] border-2 border-main bg-white/[0.02] p-6 text-left backdrop-blur-sm hover:border-transparent sm:min-h-[23rem] sm:p-7 lg:rounded-[40px] select-none">
+    <article className="hover-transition group relative flex h-full w-full select-none flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#050D1A]/85 p-6 text-left backdrop-blur-sm hover:-translate-y-1 hover:border-main/70 hover:shadow-[0_24px_60px_-28px_rgba(20,196,255,0.45)] sm:p-7">
       <div
         aria-hidden="true"
-        className="hover-transition absolute inset-0 bg-gradient-to-br from-[#0055FF] to-[#00AEFF] opacity-0 group-hover:opacity-100"
+        className="hover-transition pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(20,196,255,0.16),_transparent_65%)] opacity-0 group-hover:opacity-100"
       />
 
       <div className="relative z-10 flex flex-1 flex-col">
-        <div className="flex flex-1 items-center justify-center pb-5 pt-2">
-          <Image
-            src={img}
-            alt=""
-            width={250}
-            height={250}
-            className="hover-transition h-32 w-auto object-contain group-hover:-translate-y-1 group-hover:-rotate-3 sm:h-36 lg:h-40 xl:h-44"
-          />
+        <div className="flex items-start justify-between gap-4">
+          <div className="hover-transition flex h-16 w-16 items-center justify-center rounded-2xl border border-main/25 bg-main/[0.08] p-3.5 group-hover:border-main/60 group-hover:bg-main/[0.15]">
+            <Image
+              src={img}
+              alt=""
+              width={64}
+              height={64}
+              className="hover-transition h-9 w-9 object-contain group-hover:scale-110"
+            />
+          </div>
+
+          <span className="hover-transition font-Warp text-xs uppercase tracking-[0.2em] text-main/60 group-hover:text-main">
+            Krida {number}
+          </span>
         </div>
 
-        <div>
-          <h3 className="hover-transition font-Warp text-[1.75rem] leading-tight text-main group-hover:text-white sm:text-[2rem] lg:text-[2.25rem]">
+        <div className="mt-8">
+          <h3 className="hover-transition font-Warp text-2xl leading-tight text-white group-hover:text-main sm:text-[1.65rem]">
             {title}
           </h3>
-          <p className="hover-transition mt-2.5 font-Neon text-sm leading-relaxed text-white/70 group-hover:text-white/95 sm:text-base">
+          <p className="mt-3 font-Neon text-sm leading-relaxed text-white/70 sm:text-base">
             {description}
           </p>
         </div>

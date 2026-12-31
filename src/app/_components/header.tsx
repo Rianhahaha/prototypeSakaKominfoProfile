@@ -25,7 +25,18 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState<SectionId | null>(
     isHome ? "home" : null,
   );
+  const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScrollState = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+
+    handleScrollState();
+    window.addEventListener("scroll", handleScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", handleScrollState);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -94,17 +105,29 @@ export default function Header() {
   const getSectionHref = (id: SectionId) => (isHome ? `#${id}` : `/#${id}`);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 text-white">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 text-white transition-all duration-300 ${
+        isScrolled
+          ? "border-b border-white/10 bg-[#020A18]/80 shadow-[0_12px_40px_-15px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+          : "bg-transparent"
+      }`}
+    >
+      {!isScrolled && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-black/65 via-black/20 to-transparent"
+        />
+      )}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-black/65 via-black/20 to-transparent"
-      />
-      <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+        className={`mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-5 transition-[height] duration-300 sm:px-8 lg:px-12 ${
+          isScrolled ? "h-16" : "h-20"
+        }`}
+      >
         <SmoothScrollLink
           href={homeHref}
           onClick={() => setMenuOpen(false)}
           aria-label="Saka Kominfo Sleman - Beranda"
-          className={`hover-transition flex shrink-0 items-center gap-3 opacity-80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] hover:opacity-100 ${linkResetClass}`}
+          className={`hover-transition flex shrink-0 items-center gap-3 opacity-90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] hover:opacity-100 ${linkResetClass}`}
         >
           <Image
             src="/logo.png"
@@ -112,7 +135,9 @@ export default function Header() {
             width={346}
             height={329}
             priority
-            className="h-11 w-auto"
+            className={`w-auto transition-[height] duration-300 ${
+              isScrolled ? "h-9" : "h-11"
+            }`}
           />
           <span className="hidden font-Warp text-sm uppercase tracking-[0.12em] text-white sm:inline xl:text-base">
             Saka Kominfo Sleman
@@ -134,7 +159,7 @@ export default function Header() {
                 className={`hover-transition relative py-2 font-Warp text-sm uppercase tracking-[0.08em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] ${
                   isActive
                     ? "opacity-100"
-                    : "opacity-50 hover:opacity-100 focus-visible:opacity-100"
+                    : "opacity-55 hover:opacity-100 focus-visible:opacity-100"
                 } ${linkResetClass}`}
               >
                 {item.label}
@@ -155,7 +180,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="hover-transition inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/15 text-white opacity-80 backdrop-blur-sm hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
+          className="hover-transition inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/25 text-white opacity-85 backdrop-blur-sm hover:border-main/60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
         >
           {menuOpen ? (
             <svg
@@ -189,7 +214,7 @@ export default function Header() {
         id="mobile-navigation"
         className={`${
           menuOpen ? "block" : "hidden"
-        } border-y border-white/10 bg-[#01050b]/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md lg:hidden`}
+        } border-y border-white/10 bg-[#020A18]/95 text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl lg:hidden`}
       >
         <nav
           aria-label="Navigasi mobile"
@@ -206,8 +231,8 @@ export default function Header() {
                 aria-current={isActive ? "location" : undefined}
                 className={`hover-transition flex min-h-12 items-center justify-between rounded-xl px-3 font-Warp text-base uppercase tracking-[0.08em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main ${
                   isActive
-                    ? "bg-white/[0.06] text-white"
-                    : "text-white/50 hover:bg-white/[0.04] hover:text-white focus-visible:text-white"
+                    ? "bg-main/15 text-white"
+                    : "text-white/55 hover:bg-white/[0.05] hover:text-white focus-visible:text-white"
                 }`}
               >
                 {item.label}

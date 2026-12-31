@@ -51,8 +51,14 @@ export default function About() {
               Sejarah Kami
             </h2>
             <p className="mt-5 font-Neon text-base leading-relaxed text-white/75 sm:text-[1.05rem] xl:text-lg">
-              Saka Kominfo Sleman digagas untuk dibentuk pada saat pelaksanaan
-              Kemah Bakti Racana (Kembara) #2 pada 8 Oktober 2018.
+              Digagas saat Kemah Bakti Racana (Kembara) #2 pada 8 Oktober 2018,
+              Saka Kominfo Sleman resmi dibentuk pada 2019 di bawah kepemimpinan
+              Riyan Dwiki Rusdianto. Seiring perkembangannya, pada 3 September
+              2020 dilakukan Pergantian Antar Waktu (PAW) kepada Aris Novita
+              guna memperkuat peran kader digital bagi Kabupaten Sleman. Kini,
+              Saka Kominfo Sleman terus aktif berinovasi dan bersinergi mencetak
+              generasi muda yang cakap digital serta siap mengabdi bagi
+              masyarakat.
             </p>
             <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-main/30 bg-main/[0.06] px-4 py-2 font-Warp text-[0.7rem] uppercase tracking-[0.12em] text-white/80 sm:text-xs">
               <span
